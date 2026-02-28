@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>NOURA _ GRA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+.courses-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.course-card{
+background:#ffffff;
+color:#000;
+border-radius:18px;
+padding:22px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+display:flex;
+flex-direction:column;
+gap:12px;
+transition:.3s;
+position:relative;
+}
+
+.course-card:hover{
+transform:translateY(-8px);
+}
+
+.course-card .tag{
+position:absolute;
+top:15px;
+left:15px;
+background:#ff9f1a;
+color:#000;
+padding:4px 10px;
+border-radius:12px;
+font-size:12px;
+font-weight:700;
+}
+
+.course-card.service .tag{
+background:#5ac8fa;
+}
+
+.course-card h3{
+font-size:18px;
+}
+
+.course-card p{
+font-size:14px;
+color:#666;
+line-height:1.7;
+}
+
+.course-info{
+display:flex;
+justify-content:space-between;
+font-size:13px;
+margin-top:auto;
+color:#444;
+}
+
+.course-btn{
+margin-top:10px;
+text-align:center;
+background:radial-gradient(circle at top,#50298a,#0b0f2d 60%);
+color:#fff;
+padding:9px 14px;
+border-radius:20px;
+text-decoration:none;
+font-size:14px;
+}
+body{
+background:#0b0f2d;
+color:#fff;
+}
+
+/* header */
+
+header{
+position:fixed;
+top:0;right:0;left:0;
+padding:14px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:999;
+transition:.3s;
+}
+
+header.scrolled{
+background:rgba(10,12,40,.7);
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-weight:900;
+font-size:22px;
+ color:#ff9f1a;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+margin:0 10px;
+font-size:14px;
+opacity:.85;
+}
+
+.cta{
+background:#ff9f1a;
+padding:8px 18px;
+border-radius:25px;
+color:#000;
+font-weight:700;
+}
+
+/* hero */
+
+.hero{
+min-height:100vh;
+padding:120px 8% 60px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:
+radial-gradient(circle at top,#50298a,#0b0f2d 60%);
+}
+
+.badge{
+background:rgba(255,160,60,.15);
+color:#ffb35a;
+padding:6px 18px;
+border-radius:20px;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-size:38px;
+line-height:1.6;
+}
+
+.hero h1 span{color:#ff9f1a;}
+
+.hero p{
+margin-top:12px;
+opacity:.8;
+max-width:650px;
+}
+
+.price-box{
+margin-top:35px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.1);
+padding:30px 35px;
+border-radius:18px;
+backdrop-filter:blur(10px);
+}
+
+.price{
+font-size:38px;
+color:#ffb44c;
+font-weight:900;
+}
+
+.btn-main{
+margin-top:18px;
+background:#ff9f1a;
+border:none;
+padding:12px 28px;
+border-radius:30px;
+font-weight:800;
+cursor:pointer;
+}
+
+/* why section */
+
+.section{
+padding:90px 8%;
+background:#fff;
+color:#000;
+}
+
+.section h2{
+text-align:center;
+font-size:32px;
+margin-bottom:10px;
+}
+
+.section p{
+text-align:center;
+color:#666;
+margin-bottom:45px;
+}
+
+.why-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.list .item{
+display:flex;
+align-items:center;
+gap:12px;
+padding:14px 16px;
+border:1px solid #eee;
+border-radius:12px;
+margin-bottom:12px;
+transition:.3s;
+}
+
+.list .item i{
+color:#ff9f1a;
+font-size:18px;
+}
+
+/* card right */
+
+.info-card{
+background:linear-gradient(135deg,#1a1f57,#3c2a8a);
+color:#fff;
+border-radius:22px;
+padding:35px;
+min-height:260px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:18px;
+}
+
+/* stats */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:10px;
+}
+
+.stat{
+background:rgba(255,255,255,.1);
+padding:16px;
+border-radius:14px;
+text-align:center;
+}
+
+/* social */
+
+.social{
+background:radial-gradient(circle at top,#50298a,#0b0f2d 60%);
+padding:60px 8%;
+text-align:center;
+}
+
+.social h3{margin-bottom:20px;}
+
+.social a{
+display:inline-flex;
+width:45px;
+height:45px;
+border-radius:50%;
+background:#fff;
+color:#50298a;
+align-items:center;
+justify-content:center;
+margin:0 6px;
+font-size:18px;
+transition:.3s;
+}
+
+/* reveal animation */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:all .8s ease;
+}
+
+.reveal.show{
+opacity:1;
+transform:none;
+}
+
+/* floating whatsapp */
+
+.floating-wa{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#25d366;
+color:white;
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+z-index:999;
+}
+
+/* responsive */
+
+@media(max-width:900px){
+.why-grid{grid-template-columns:1fr;}
+.hero h1{font-size:28px;}
+.stats{grid-template-columns:1fr 1fr;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NOURA _ GRA</div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#why">لماذا نحن</a>
+<a href="#contact" class="cta">تواصل معنا</a>
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero reveal" id="home">
+
+<div class="badge"> إرشاد وتطوير</div>
+
+<h1>
+كورسات تعليمية لتطوير المهارات و تحويلها الى أداة ربح 
+مع <span> NOURA _ GRA </span>
+</h1>
+
+<p>
+إرشاد تطبيقي و تعليمي  لبناء وتطوير مشروعك الرقمي وتحويل مهاراتك إلى مصدر دخل حقيقي .
+</p>
+
+<div class="price-box">
+<div class="price">2000 DA</div>
+<div>كورسات تدريبية + متابعة </div>
+<button class="btn-main cta-btn">سجّل الآن</button>
+</div>
+
+</section>
+
+<!-- WHY -->
+
+<section class="section" id="why">
+
+<h2 class="reveal">لماذا تختارني ؟</h2>
+<p class="reveal">
+كل ما تحتاجه لتطوير مهاراتك و بناء بزنس خاص 
+</p>
+
+<div class="why-grid">
+
+<div class="list reveal">
+
+<div class="item">
+<i class="fa-solid fa-check"></i>
+اكتساب مهارات النمو الرقمي و استراتجية التسويق
+</div>
+
+<div class="item">
+<i class="fa-solid fa-check"></i>
+تعلم التحليل و قياس الأداء و إدارة كاملة للمحتوى
+</div>
+
+<div class="item">
+<i class="fa-solid fa-check"></i> 
+ بناء خطط و أنظمة لإدارة مشروع
+</div>
+
+<div class="item">
+<i class="fa-solid fa-check"></i>
+تحويل أفكار الى لمسة تصميم لها قيمة
+</div>
+
+</div>
+
+<div class="info-card reveal">
+
+<h3>نمو حقيقي قابل للقياس</h3>
+<p>نتائج عملية مبنية على أرقام وخطط واضحة</p>
+
+<div class="stats">
+<div class="stat">
+<div class="counter" data-target="20">0</div>
+يوم متابعة
+</div>
+<div class="stat">
+<div class="counter" data-target="10">0</div>
+عدد كورسات 
+</div>
+<div class="stat">
+<div class="counter" data-target="100">0</div>
+طالب
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+ <section class="section" id="courses">
+
+<h2 class="reveal">كورساتنا :</h2>
+<p class="reveal">اختر كورس او مهارة و إبدأ بتغيير حياتك نحو الأفضل</p>
+
+<div class="courses-grid reveal">
+
+<!-- كورس 1 -->
+<div class="course-card">
+
+<h3> كورسات خدمات البزنس و نمو رقمي </h3>
+<p>
+تعلم كيف تقدم خدمات نمو رقمي للمشاريع و بناء بزنس خدمات خاص بك
+</p>
+
+<div class="course-info">
+<span>المدة: 20 يوم</span>
+<span> 2000 DA</span>
+</div>
+
+<a href="https://forms.gle/NDogn6oArATBuF9i7" class="course-btn">سجل الأن </a>
+</div>
+
+<!-- كورس 2 -->
+<div class="course-card">
+<h3>كورس التسويق الرقمي</h3>
+<p>
+تعلم اساسيات و استراتجية  التسويق و بناء خطط تسويقية ، وتحليل النتائج باحتراف.
+</p>
+
+<div class="course-info">
+<span>المدة: 25 يوم  </span>
+<span>2000 DA</span>
+</div>
+
+<a href="https://forms.gle/NDogn6oArATBuF9i7" class="course-btn">سجل الأن </a>
+</div>
+   <div class="course-card">
+
+<h3> كورس المبيعات  </h3>
+<p>
+تعلم مهارة البيع  و كل تفاصيل المبيعات 
+</p>
+
+<div class="course-info">
+<span>المدة: 15 يوم</span>
+<span> 1500 DA</span>
+</div>
+
+<a href="https://forms.gle/NDogn6oArATBuF9i7" class="course-btn">سجل الأن </a>
+</div>
+
+<div class="course-card service">
+
+<h3>اساسيات التصميم جرافيك</h3>
+<p>
+اتقن التصميم جرافيكي بتقنيات ذكية و بسيطة و حول فكرة الى لمسة لها قيمة .
+</p>
+
+<div class="course-info">
+<span>  المدة: 25 يوم</span>
+<span>1500 DA</span>
+</div>
+
+<a href="https://forms.gle/NDogn6oArATBuF9i7" class="course-btn">سجل الأن </a>
+</div>
+
+</div>
+
+  
+</section> 
+
+<!-- SOCIAL -->
+
+<section class="social" id="contact">
+
+<h3>   NOURA  _ GRA</h3>
+
+<a href="https://www.facebook.com/share/17yWYv6ydC/"><i class="fa-brands fa-facebook-f"></i></a>
+<a href="https://www.instagram.com/noura._gra?igsh=OXMydTVqOWxzNGNk"><i class="fa-brands fa-instagram"></i></a>
+<a href="https://youtube.com/@noura_gra?si=WJv72uFhchBk34yy"><i class="fa-brands fa-youtube"></i></a>
+<a href="https://www.tiktok.com/@noura_gra?is_from_webapp=1&sender_device=pc"><i class="fa-brands fa-tiktok"></i></a>
+<a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+
+</section>
+
+<!-- WhatsApp -->
+<a class="floating-wa" target="_blank"
+href="https://wa.me/ ">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+
+/* reveal on scroll */
+
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add("show");}
+});
+},{threshold:0.15});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* header effect */
+
+const header=document.querySelector("header");
+
+window.addEventListener("scroll",()=>{
+header.classList.toggle("scrolled",window.scrollY>40);
+});
+
+/* smooth scroll */
+
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+link.addEventListener("click",e=>{
+e.preventDefault();
+document.querySelector(link.getAttribute("href"))
+.scrollIntoView({behavior:"smooth"});
+});
+});
+
+/* counters */
+
+const counters=document.querySelectorAll(".counter");
+
+const counterObserver=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+let el=entry.target;
+let target=+el.dataset.target;
+let current=0;
+let step=target/80;
+
+function run(){
+current+=step;
+if(current<target){
+el.innerText=Math.floor(current);
+requestAnimationFrame(run);
+}else{
+el.innerText=target;
+}
+}
+run();
+counterObserver.unobserve(el);
+}
+});
+},{threshold:.6});
+
+counters.forEach(c=>counterObserver.observe(c));
+
+/* CTA pulse */
+
+const btn=document.querySelector(".cta-btn");
+setInterval(()=>btn.classList.toggle("pulse"),1800);
+
+</script>
+
+</body>
+</html>
